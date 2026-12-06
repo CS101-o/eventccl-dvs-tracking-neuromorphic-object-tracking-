@@ -1,0 +1,90 @@
+{
+  "PROST/board": {
+    "A_CCL": true,
+    "A2_Attn": true,
+    "B_MVP6": true,
+    "C_SNN_Fixed": true,
+    "D_SNN_Scale": true,
+    "E_SNN_Kalman": true,
+    "F_Pure_Pool": true,
+    "F2_SNN_Pool": true,
+    "G_ShapeAware": true
+  },
+  "Kwon_VTD/skating2": {
+    "A_CCL": true,
+    "A2_Attn": true,
+    "B_MVP6": true,
+    "C_SNN_Fixed": true,
+    "D_SNN_Scale": true,
+    "E_SNN_Kalman": true,
+    "F_Pure_Pool": true,
+    "F2_SNN_Pool": true,
+    "G_ShapeAware": true
+  },
+  "Godec/cliff-dive1": {
+    "A_CCL": true,
+    "A2_Attn": true,
+    "B_MVP6": true,
+    "C_SNN_Fixed": true,
+    "D_SNN_Scale": true,
+    "E_SNN_Kalman": true,
+    "F_Pure_Pool": true,
+    "F2_SNN_Pool": true,
+    "G_ShapeAware": true
+  },
+  "Cehovin/hand": {
+    "A_CCL": true,
+    "A2_Attn": true,
+    "B_MVP6": true,
+    "C_SNN_Fixed": true,
+    "D_SNN_Scale": true,
+    "E_SNN_Kalman": true,
+    "F_Pure_Pool": true,
+    "F2_SNN_Pool": true,
+    "G_ShapeAware": true
+  },
+  "BoBot/Vid_I_person_crossing": {
+    "A_CCL": true,
+    "A2_Attn": true,
+    "B_MVP6": true,
+    "C_SNN_Fixed": true,
+    "D_SNN_Scale": true,
+    "E_SNN_Kalman": true,
+    "F_Pure_Pool": true,
+    "F2_SNN_Pool": true,
+    "G_ShapeAware": true
+  },
+  "Other/woman": {
+    "A_CCL": true,
+    "A2_Attn": true,
+    "B_MVP6": true,
+    "C_SNN_Fixed": true,
+    "D_SNN_Scale": true,
+    "E_SNN_Kalman": true,
+    "F_Pure_Pool": true,
+    "F2_SNN_Pool": true,
+    "G_ShapeAware": true
+  },
+  "Other/dudek-face": {
+    "A_CCL": true,
+    "A2_Attn": true,
+    "B_MVP6": true,
+    "C_SNN_Fixed": true,
+    "D_SNN_Scale": true,
+    "E_SNN_Kalman": true,
+    "F_Pure_Pool": true,
+    "F2_SNN_Pool": true,
+    "G_ShapeAware": true
+  },
+  "Godec/mountain-bike": {
+    "A_CCL": true,
+    "A2_Attn": true,
+    "B_MVP6": true,
+    "C_SNN_Fixed": true,
+    "D_SNN_Scale": true,
+    "E_SNN_Kalman": true,
+    "F_Pure_Pool": true,
+    "F2_SNN_Pool": true,
+    "G_ShapeAware": true
+  }
+}
