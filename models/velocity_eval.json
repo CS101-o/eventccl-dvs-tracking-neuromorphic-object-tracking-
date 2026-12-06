@@ -1,0 +1,88 @@
+{
+  "folds": {
+    "0": {
+      "n": 5496,
+      "MAE_x_px": 0.773,
+      "MAE_x_px_zero_baseline": 0.772,
+      "R2_x": -0.001,
+      "slope_x": 0.0,
+      "MAE_y_px": 0.626,
+      "MAE_y_px_zero_baseline": 0.602,
+      "R2_y": -0.001,
+      "slope_y": -0.0,
+      "direction_acc_pct(|v|>=2px, cos>0)": 49.68,
+      "direction_acc_pct(|v|>=2px, within 45deg)": 21.0,
+      "near_zero_pred_pct": 100.0
+    },
+    "1": {
+      "n": 5147,
+      "MAE_x_px": 1.136,
+      "MAE_x_px_zero_baseline": 1.065,
+      "R2_x": -0.044,
+      "slope_x": 0.05,
+      "MAE_y_px": 1.029,
+      "MAE_y_px_zero_baseline": 0.974,
+      "R2_y": -0.043,
+      "slope_y": -0.001,
+      "direction_acc_pct(|v|>=2px, cos>0)": 55.05,
+      "direction_acc_pct(|v|>=2px, within 45deg)": 31.43,
+      "near_zero_pred_pct": 70.37
+    },
+    "2": {
+      "n": 3584,
+      "MAE_x_px": 1.275,
+      "MAE_x_px_zero_baseline": 1.266,
+      "R2_x": 0.036,
+      "slope_x": 0.107,
+      "MAE_y_px": 0.961,
+      "MAE_y_px_zero_baseline": 0.906,
+      "R2_y": -0.056,
+      "slope_y": 0.01,
+      "direction_acc_pct(|v|>=2px, cos>0)": 65.37,
+      "direction_acc_pct(|v|>=2px, within 45deg)": 41.72,
+      "near_zero_pred_pct": 50.28
+    },
+    "3": {
+      "n": 7919,
+      "MAE_x_px": 0.899,
+      "MAE_x_px_zero_baseline": 0.878,
+      "R2_x": 0.1,
+      "slope_x": 0.089,
+      "MAE_y_px": 0.612,
+      "MAE_y_px_zero_baseline": 0.58,
+      "R2_y": -0.059,
+      "slope_y": -0.014,
+      "direction_acc_pct(|v|>=2px, cos>0)": 60.67,
+      "direction_acc_pct(|v|>=2px, within 45deg)": 35.72,
+      "near_zero_pred_pct": 81.5
+    },
+    "4": {
+      "n": 6961,
+      "MAE_x_px": 0.681,
+      "MAE_x_px_zero_baseline": 0.665,
+      "R2_x": -0.001,
+      "slope_x": 0.0,
+      "MAE_y_px": 0.404,
+      "MAE_y_px_zero_baseline": 0.394,
+      "R2_y": -0.0,
+      "slope_y": 0.0,
+      "direction_acc_pct(|v|>=2px, cos>0)": 46.14,
+      "direction_acc_pct(|v|>=2px, within 45deg)": 34.76,
+      "near_zero_pred_pct": 100.0
+    }
+  },
+  "overall": {
+    "n": 29107,
+    "MAE_x_px": 0.911,
+    "MAE_x_px_zero_baseline": 0.888,
+    "R2_x": 0.03,
+    "slope_x": 0.06,
+    "MAE_y_px": 0.681,
+    "MAE_y_px_zero_baseline": 0.65,
+    "R2_y": -0.037,
+    "slope_y": -0.002,
+    "direction_acc_pct(|v|>=2px, cos>0)": 55.93,
+    "direction_acc_pct(|v|>=2px, within 45deg)": 33.16,
+    "near_zero_pred_pct": 83.61
+  }
+}

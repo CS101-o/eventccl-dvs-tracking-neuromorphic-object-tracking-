@@ -1,0 +1,19 @@
+\begin{table}
+\caption{Results over 49 sequences (per-sequence means; best in bold).}
+\label{tab:overall}
+\begin{tabular}{lllllll}
+\toprule
+ & CLE (px) & Median CLE & P@20 (\%) & P@50 (\%) & AUC & Events/s \\
+\midrule
+A\_CCL & 55.4 $\pm$ 18.8 & 51.4 & 17.3 & 53.3 & 11.8 & 4,012,606 \\
+A2\_Attn & 58.9 $\pm$ 20.1 & 58.0 & 16.0 & 48.9 & 11.4 & 4,091,412 \\
+B\_MVP6 & 55.9 $\pm$ 19.8 & 53.5 & 16.6 & 51.4 & 12.0 & 4,306,158 \\
+C\_SNN\_Fixed & 56.3 $\pm$ 19.2 & \textbf{50.9} & 16.5 & 51.8 & 12.4 & 1,768,421 \\
+D\_SNN\_Scale & 56.3 $\pm$ 19.2 & \textbf{50.9} & 16.5 & 51.8 & 11.3 & 1,697,889 \\
+E\_SNN\_Kalman & 56.3 $\pm$ 19.2 & \textbf{50.9} & 16.5 & 51.8 & 11.3 & 1,689,409 \\
+F\_Pure\_Pool & 55.5 $\pm$ 21.0 & 52.9 & 19.2 & 53.0 & 12.2 & 4,837,695 \\
+F2\_SNN\_Pool & 62.8 $\pm$ 25.1 & 59.2 & 16.8 & 47.5 & 10.8 & 1,725,320 \\
+G\_ShapeAware & 50.3 $\pm$ 15.0 & 52.1 & \textbf{21.1} & \textbf{55.8} & \textbf{14.4} & 298,739 \\
+\bottomrule
+\end{tabular}
+\end{table}

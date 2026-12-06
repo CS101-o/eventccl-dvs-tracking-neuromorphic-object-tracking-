@@ -1,0 +1,842 @@
+{
+  "mode": "fixed",
+  "labels": "boxes",
+  "frames": "all",
+  "events_transform": "flip_y",
+  "radius_px": 20.0,
+  "sequences": {
+    "Babenko_OccludedFace2": {
+      "video_path": "Babenko/OccludedFace2",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 176,
+      "box_to_override_median_px": 25.783891656133022,
+      "box_to_override_n": 18,
+      "density_at_label": 0.06770663374414788,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Babenko_girl": {
+      "video_path": "Babenko/girl",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 72,
+      "box_to_override_median_px": 119.95415791042844,
+      "box_to_override_n": 4,
+      "density_at_label": 0.04106704271336798,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Babenko_surfer": {
+      "video_path": "Babenko/surfer",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.10938629156178226,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "BoBot_Vid_A_ball": {
+      "video_path": "BoBot/Vid_A_ball",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.08718085578092655,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "BoBot_Vid_B_cup": {
+      "video_path": "BoBot/Vid_B_cup",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.06124306189119963,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "BoBot_Vid_D_person": {
+      "video_path": "BoBot/Vid_D_person",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.118633964952562,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "BoBot_Vid_F_person_fully_occluded": {
+      "video_path": "BoBot/Vid_F_person_fully_occluded",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.05884702789959893,
+      "zero_label_rows": 12,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "BoBot_Vid_I_person_crossing": {
+      "video_path": "BoBot/Vid_I_person_crossing",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 167,
+      "box_to_override_median_px": 128.00390619039717,
+      "box_to_override_n": 19,
+      "density_at_label": 0.05073715704506915,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "BoBot_Vid_J_person_floor": {
+      "video_path": "BoBot/Vid_J_person_floor",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 71,
+      "box_to_override_median_px": 70.6669385183853,
+      "box_to_override_n": 14,
+      "density_at_label": 0.06982781351693255,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Cehovin_dinosaur": {
+      "video_path": "Cehovin/dinosaur",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.1609858415016323,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Cehovin_gymnastics": {
+      "video_path": "Cehovin/gymnastics",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.05286050912666297,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Cehovin_hand": {
+      "video_path": "Cehovin/hand",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 114,
+      "box_to_override_median_px": 9.918541196934225,
+      "box_to_override_n": 38,
+      "density_at_label": 0.30168214998329135,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Cehovin_hand2": {
+      "video_path": "Cehovin/hand2",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.18973798276590972,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Cehovin_torus": {
+      "video_path": "Cehovin/torus",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 105,
+      "box_to_override_median_px": 12.432866816841509,
+      "box_to_override_n": 37,
+      "density_at_label": 0.2548789096214587,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Ellis_ijcv2011_head_motion": {
+      "video_path": "Ellis_ijcv2011/head_motion",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 61,
+      "box_to_override_median_px": 10.22720935002599,
+      "box_to_override_n": 18,
+      "density_at_label": 0.071533975848185,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Ellis_ijcv2011_track_running": {
+      "video_path": "Ellis_ijcv2011/track_running",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 141,
+      "box_to_override_median_px": 89.28023297460642,
+      "box_to_override_n": 25,
+      "density_at_label": 0.05100352313409214,
+      "zero_label_rows": 13,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Godec_cliff-dive1": {
+      "video_path": "Godec/cliff-dive1",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.053474668720545064,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Godec_cliff-dive2": {
+      "video_path": "Godec/cliff-dive2",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.1073968971719624,
+      "zero_label_rows": 8,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Godec_motocross1": {
+      "video_path": "Godec/motocross1",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 110,
+      "box_to_override_median_px": 9.535981377818729,
+      "box_to_override_n": 48,
+      "density_at_label": 0.07532343408891094,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 34,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Godec_motocross2": {
+      "video_path": "Godec/motocross2",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 9,
+      "box_to_override_median_px": 5.889446867282114,
+      "box_to_override_n": 6,
+      "density_at_label": 0.037582208129219585,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        177
+      ]
+    },
+    "Godec_mountain-bike": {
+      "video_path": "Godec/mountain-bike",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 152,
+      "box_to_override_median_px": 9.134795313268171,
+      "box_to_override_n": 6,
+      "density_at_label": 0.04016496282808785,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Godec_skiing": {
+      "video_path": "Godec/skiing",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 21,
+      "box_to_override_median_px": 11.556139999276914,
+      "box_to_override_n": 6,
+      "density_at_label": 0.05212603072509473,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Godec_volleyball": {
+      "video_path": "Godec/volleyball",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.23611713775078505,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Kwon_diving": {
+      "video_path": "Kwon/diving",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 57,
+      "box_to_override_median_px": 8.904878410406976,
+      "box_to_override_n": 9,
+      "density_at_label": 0.05929048491640064,
+      "zero_label_rows": 13,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Kwon_gym": {
+      "video_path": "Kwon/gym",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.1852861353040211,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Kwon_jump": {
+      "video_path": "Kwon/jump",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 48,
+      "box_to_override_median_px": 10.41189688702184,
+      "box_to_override_n": 9,
+      "density_at_label": 0.11034630362457253,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Kwon_trans": {
+      "video_path": "Kwon/trans",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.17699169119706515,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Kwon_VTD_basketball": {
+      "video_path": "Kwon_VTD/basketball",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.04403051600240277,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Kwon_VTD_football": {
+      "video_path": "Kwon_VTD/football",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.05959946101717121,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Kwon_VTD_singer1": {
+      "video_path": "Kwon_VTD/singer1",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.024458953903892317,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Kwon_VTD_singer2": {
+      "video_path": "Kwon_VTD/singer2",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.028712744521133936,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Kwon_VTD_skating1(lowfps)": {
+      "video_path": "Kwon_VTD/skating1(lowfps)",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.07517605986687989,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Kwon_VTD_skating2": {
+      "video_path": "Kwon_VTD/skating2",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.09362371889884076,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Other_Asada": {
+      "video_path": "Other/Asada",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.046756171678606365,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Other_dudek-face": {
+      "video_path": "Other/dudek-face",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.04949113181283125,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 187,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Other_faceocc1": {
+      "video_path": "Other/faceocc1",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 558,
+      "box_to_override_median_px": 47.853944456021594,
+      "box_to_override_n": 145,
+      "density_at_label": 0.06930226967910504,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Other_figure_skating": {
+      "video_path": "Other/figure_skating",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.04584526643624269,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Other_woman": {
+      "video_path": "Other/woman",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 1,
+      "box_to_override_median_px": 52.20153254455275,
+      "box_to_override_n": 1,
+      "density_at_label": 0.06894496593986356,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 151,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "PROST_board": {
+      "video_path": "PROST/board",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 92,
+      "box_to_override_median_px": 13.393383293603703,
+      "box_to_override_n": 33,
+      "density_at_label": 0.22631970344077432,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "PROST_box": {
+      "video_path": "PROST/box",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 472,
+      "box_to_override_median_px": 13.306523852022945,
+      "box_to_override_n": 92,
+      "density_at_label": 0.3061479182185376,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "PROST_lemming": {
+      "video_path": "PROST/lemming",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 683,
+      "box_to_override_median_px": 10.939383819173525,
+      "box_to_override_n": 177,
+      "density_at_label": 0.3220838387380171,
+      "zero_label_rows": 3,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "PROST_liquor": {
+      "video_path": "PROST/liquor",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.050172107146276075,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Ross_dog1": {
+      "video_path": "Ross/dog1",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 235,
+      "box_to_override_median_px": 5.126402247190528,
+      "box_to_override_n": 99,
+      "density_at_label": 0.20790004034326914,
+      "zero_label_rows": 1,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Ross_trellis": {
+      "video_path": "Ross/trellis",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.042226320758072464,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Thang_coke": {
+      "video_path": "Thang/coke",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.21693647446290504,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Thang_person": {
+      "video_path": "Thang/person",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.21181448615467185,
+      "zero_label_rows": 5,
+      "duplicate_rows_removed": 71,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Wang_bird_1": {
+      "video_path": "Wang/bird_1",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 174,
+      "box_to_override_median_px": 3.128552251569819,
+      "box_to_override_n": 26,
+      "density_at_label": 0.13448817101213262,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Wang_bolt": {
+      "video_path": "Wang/bolt",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.0657565609709022,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    },
+    "Wang_girl_mov": {
+      "video_path": "Wang/girl_mov",
+      "events_transform": "flip_y",
+      "labels": "boxes",
+      "frames": "all",
+      "override_frame": "none",
+      "rows_converted": 0,
+      "box_to_override_median_px": null,
+      "box_to_override_n": 0,
+      "density_at_label": 0.05934968219963137,
+      "zero_label_rows": 0,
+      "duplicate_rows_removed": 0,
+      "max_xy": [
+        239,
+        179
+      ]
+    }
+  }
+}

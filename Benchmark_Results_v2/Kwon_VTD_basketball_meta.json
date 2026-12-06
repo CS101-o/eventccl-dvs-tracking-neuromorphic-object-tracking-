@@ -1,0 +1,119 @@
+{
+  "video_path": "Kwon_VTD/basketball",
+  "csv_path": "CSVs_fixed/Kwon_VTD_basketball_Editor_Labels.csv",
+  "events_transform": "flip_y",
+  "init_mode": "gt",
+  "model_path": "models/foveal_csnn_fold1.pth",
+  "labelled_frames": 725,
+  "scored_frames": 725,
+  "leading_unscored_rows_skipped": 0,
+  "zero_label_rows_ignored": 0,
+  "events_fed": 6540710,
+  "trackers": {
+    "A_CCL": {
+      "frames": 725,
+      "Precision_at_20px_pct": 13.52,
+      "Precision_at_50px_pct": 27.03,
+      "Mean_CLE_px": 72.75,
+      "Median_CLE_px": 80.62,
+      "AUC_Success": 3.34,
+      "Mean_IoU_pct": 1.94,
+      "iou_frames": 725,
+      "events_per_s": 4260255.2
+    },
+    "A2_Attn": {
+      "frames": 725,
+      "Precision_at_20px_pct": 10.62,
+      "Precision_at_50px_pct": 21.24,
+      "Mean_CLE_px": 76.76,
+      "Median_CLE_px": 82.75,
+      "AUC_Success": 2.51,
+      "Mean_IoU_pct": 1.51,
+      "iou_frames": 725,
+      "events_per_s": 4384202.3
+    },
+    "B_MVP6": {
+      "frames": 725,
+      "Precision_at_20px_pct": 12.0,
+      "Precision_at_50px_pct": 27.31,
+      "Mean_CLE_px": 71.25,
+      "Median_CLE_px": 72.07,
+      "AUC_Success": 2.94,
+      "Mean_IoU_pct": 1.87,
+      "iou_frames": 725,
+      "events_per_s": 4475219.0
+    },
+    "C_SNN_Fixed": {
+      "frames": 725,
+      "Precision_at_20px_pct": 4.55,
+      "Precision_at_50px_pct": 12.28,
+      "Mean_CLE_px": 112.34,
+      "Median_CLE_px": 120.44,
+      "AUC_Success": 1.75,
+      "Mean_IoU_pct": 1.49,
+      "iou_frames": 725,
+      "events_per_s": 2278561.9,
+      "SNN_override_rate_pct": 52.28
+    },
+    "D_SNN_Scale": {
+      "frames": 725,
+      "Precision_at_20px_pct": 4.55,
+      "Precision_at_50px_pct": 12.28,
+      "Mean_CLE_px": 112.34,
+      "Median_CLE_px": 120.44,
+      "AUC_Success": 1.23,
+      "Mean_IoU_pct": 0.79,
+      "iou_frames": 725,
+      "events_per_s": 2174258.7,
+      "SNN_override_rate_pct": 52.28
+    },
+    "E_SNN_Kalman": {
+      "frames": 725,
+      "Precision_at_20px_pct": 4.55,
+      "Precision_at_50px_pct": 12.28,
+      "Mean_CLE_px": 112.34,
+      "Median_CLE_px": 120.44,
+      "AUC_Success": 1.23,
+      "Mean_IoU_pct": 0.79,
+      "iou_frames": 725,
+      "events_per_s": 2163743.5,
+      "SNN_override_rate_pct": 52.28
+    },
+    "F_Pure_Pool": {
+      "frames": 725,
+      "Precision_at_20px_pct": 11.45,
+      "Precision_at_50px_pct": 17.1,
+      "Mean_CLE_px": 85.2,
+      "Median_CLE_px": 86.49,
+      "AUC_Success": 2.58,
+      "Mean_IoU_pct": 1.45,
+      "iou_frames": 725,
+      "events_per_s": 5162315.4
+    },
+    "F2_SNN_Pool": {
+      "frames": 725,
+      "Precision_at_20px_pct": 11.45,
+      "Precision_at_50px_pct": 17.1,
+      "Mean_CLE_px": 120.92,
+      "Median_CLE_px": 151.34,
+      "AUC_Success": 2.03,
+      "Mean_IoU_pct": 1.18,
+      "iou_frames": 725,
+      "events_per_s": 2196957.5,
+      "SNN_override_rate_pct": 53.38
+    },
+    "G_ShapeAware": {
+      "frames": 725,
+      "Precision_at_20px_pct": 8.83,
+      "Precision_at_50px_pct": 24.69,
+      "Mean_CLE_px": 71.55,
+      "Median_CLE_px": 66.34,
+      "AUC_Success": 4.01,
+      "Mean_IoU_pct": 2.65,
+      "iou_frames": 725,
+      "events_per_s": 287869.8,
+      "SNN_override_rate_pct": 7.11,
+      "G_tracks_created": 330
+    }
+  }
+}

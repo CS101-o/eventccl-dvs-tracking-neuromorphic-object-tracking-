@@ -1,0 +1,119 @@
+{
+  "video_path": "Kwon_VTD/football",
+  "csv_path": "CSVs_fixed/Kwon_VTD_football_Editor_Labels.csv",
+  "events_transform": "flip_y",
+  "init_mode": "gt",
+  "model_path": "models/foveal_csnn_fold2.pth",
+  "labelled_frames": 362,
+  "scored_frames": 362,
+  "leading_unscored_rows_skipped": 0,
+  "zero_label_rows_ignored": 0,
+  "events_fed": 3504954,
+  "trackers": {
+    "A_CCL": {
+      "frames": 362,
+      "Precision_at_20px_pct": 8.56,
+      "Precision_at_50px_pct": 28.73,
+      "Mean_CLE_px": 93.73,
+      "Median_CLE_px": 116.96,
+      "AUC_Success": 1.8,
+      "Mean_IoU_pct": 0.8,
+      "iou_frames": 362,
+      "events_per_s": 4270166.2
+    },
+    "A2_Attn": {
+      "frames": 362,
+      "Precision_at_20px_pct": 3.59,
+      "Precision_at_50px_pct": 29.83,
+      "Mean_CLE_px": 86.47,
+      "Median_CLE_px": 98.49,
+      "AUC_Success": 1.8,
+      "Mean_IoU_pct": 0.78,
+      "iou_frames": 362,
+      "events_per_s": 4395980.6
+    },
+    "B_MVP6": {
+      "frames": 362,
+      "Precision_at_20px_pct": 14.64,
+      "Precision_at_50px_pct": 30.66,
+      "Mean_CLE_px": 84.47,
+      "Median_CLE_px": 97.0,
+      "AUC_Success": 2.1,
+      "Mean_IoU_pct": 0.87,
+      "iou_frames": 362,
+      "events_per_s": 4565992.5
+    },
+    "C_SNN_Fixed": {
+      "frames": 362,
+      "Precision_at_20px_pct": 6.63,
+      "Precision_at_50px_pct": 33.7,
+      "Mean_CLE_px": 64.31,
+      "Median_CLE_px": 64.73,
+      "AUC_Success": 2.01,
+      "Mean_IoU_pct": 1.17,
+      "iou_frames": 362,
+      "events_per_s": 2383834.7,
+      "SNN_override_rate_pct": 20.99
+    },
+    "D_SNN_Scale": {
+      "frames": 362,
+      "Precision_at_20px_pct": 6.63,
+      "Precision_at_50px_pct": 33.7,
+      "Mean_CLE_px": 64.31,
+      "Median_CLE_px": 64.73,
+      "AUC_Success": 2.33,
+      "Mean_IoU_pct": 0.91,
+      "iou_frames": 362,
+      "events_per_s": 2267936.7,
+      "SNN_override_rate_pct": 20.99
+    },
+    "E_SNN_Kalman": {
+      "frames": 362,
+      "Precision_at_20px_pct": 6.63,
+      "Precision_at_50px_pct": 33.7,
+      "Mean_CLE_px": 64.31,
+      "Median_CLE_px": 64.73,
+      "AUC_Success": 2.33,
+      "Mean_IoU_pct": 0.91,
+      "iou_frames": 362,
+      "events_per_s": 2250759.2,
+      "SNN_override_rate_pct": 20.99
+    },
+    "F_Pure_Pool": {
+      "frames": 362,
+      "Precision_at_20px_pct": 5.25,
+      "Precision_at_50px_pct": 12.43,
+      "Mean_CLE_px": 96.93,
+      "Median_CLE_px": 108.11,
+      "AUC_Success": 0.86,
+      "Mean_IoU_pct": 0.4,
+      "iou_frames": 362,
+      "events_per_s": 5403098.5
+    },
+    "F2_SNN_Pool": {
+      "frames": 362,
+      "Precision_at_20px_pct": 5.25,
+      "Precision_at_50px_pct": 12.43,
+      "Mean_CLE_px": 100.6,
+      "Median_CLE_px": 112.27,
+      "AUC_Success": 0.83,
+      "Mean_IoU_pct": 0.4,
+      "iou_frames": 362,
+      "events_per_s": 2321529.9,
+      "SNN_override_rate_pct": 35.91
+    },
+    "G_ShapeAware": {
+      "frames": 362,
+      "Precision_at_20px_pct": 3.04,
+      "Precision_at_50px_pct": 40.88,
+      "Mean_CLE_px": 56.54,
+      "Median_CLE_px": 55.7,
+      "AUC_Success": 3.04,
+      "Mean_IoU_pct": 1.37,
+      "iou_frames": 362,
+      "events_per_s": 518079.5,
+      "SNN_override_rate_pct": 6.72,
+      "G_tracks_created": 132
+    }
+  }
+}
