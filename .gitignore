@@ -1,0 +1,17 @@
+# dataset and derived data (large; not distributed here)
+*.hdf5
+*.h5
+*.zip
+snnData_fixed/
+CSVs/
+
+# trained weights and per-frame arrays
+*.pth
+*.npz
+
+# full-length overlay videos (GIF previews are committed)
+*.mp4
+
+__pycache__/
+.DS_Store
+*.log

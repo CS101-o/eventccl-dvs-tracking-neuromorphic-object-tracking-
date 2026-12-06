@@ -1,0 +1,10 @@
+numpy
+scipy
+pandas
+matplotlib
+h5py
+opencv-python
+torch
+snntorch
+numba
+imageio
