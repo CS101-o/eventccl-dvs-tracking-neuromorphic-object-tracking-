@@ -115,7 +115,7 @@ Over 49 sequences, **no tracker is reliably better than plain EventCCL (A)**, an
 | tracker | mean CLE ± SD (px) | P@20 % | P@50 % | AUC | mean IoU % |
 |---|---|---|---|---|---|
 | A — EventCCL | 55.4 ± 18.8 | 17.3 | 53.3 | 11.8 | 10.5 |
-| A2 — foveal bias | 58.9 ± 20.1 | 16.0 | 48.9 | 11.4 | 10.1 |
+| A2 — density attention | 58.9 ± 20.1 | 16.0 | 48.9 | 11.4 | 10.1 |
 | B — MVP6 | 55.9 ± 19.8 | 16.6 | 51.4 | 12.0 | 10.7 |
 | C — CSNN | 56.3 ± 19.2 | 16.5 | 51.8 | 12.4 | 11.5 |
 | D — CSNN + box | 56.3 ± 19.2 | 16.5 | 51.8 | 11.3 | 10.0 |
