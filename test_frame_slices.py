@@ -57,6 +57,10 @@ def main():
     n_gap = sum(r is None for r, _, _ in chunks)
     assert n_gap == int((2_166_666 - F - 166_666) // F), n_gap   # whole frames in the hole
 
+    if not os.path.exists(C.HDF5_PATH):
+        print("synthetic checks passed; dataset not found, skipping real-data checks")
+        return
+
     # real, default labels (HDF5 boxes, every frame; NaN boxes are rows, unscored)
     seq = "Ellis_ijcv2011/track_running"                     # 106 NaN boxes
     raw, _, _ = load_raw(C.HDF5_PATH, seq)

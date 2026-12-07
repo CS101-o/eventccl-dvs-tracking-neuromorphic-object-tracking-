@@ -60,7 +60,7 @@ class DVSEventCCL:
     label. Work per event is O(1), so a batch of n events costs O(n), plus an
     optional O(k log k) sort of the k output clusters.
 
-    Changes from the dissertation version (see CHANGES.md):
+    Changes from the dissertation version:
       * `resolution` must match the sensor. Events outside it are counted in
         `self.dropped` and trigger a one-time warning instead of vanishing.
       * `tie_break="recent"` (default) picks the neighbour with the most recent

@@ -1,5 +1,5 @@
 """
-Trackers A-F2 (fixed). See CHANGES.md for every change from the dissertation code.
+Trackers A-F2 (fixed).
 
 All trackers share one constructor signature:
     Tracker(start_x, start_y, canvas_w=SENSOR_W, canvas_h=SENSOR_H, **options)

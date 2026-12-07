@@ -1,5 +1,5 @@
 """
-Tracker G: shape-aware multi-object tracker (fixed). See CHANGES.md.
+Tracker G: shape-aware multi-object tracker (fixed).
 
 What the fixes change compared with the dissertation code:
   * Detections get a real box from the cluster's spatial spread (EventCCL now

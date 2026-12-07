@@ -238,4 +238,6 @@ python verify_kernel.py clusters --jobs 4
 python verify_kernel.py throughput --seqs Kwon_VTD/skating2 Cehovin/hand Godec/volleyball
 ```
 
-All of these read the dataset file, so they need it locally like the benchmark does.
+`test_frame_slices.py` runs its synthetic checks without the dataset and skips the real-data
+checks if the file is missing. The others read the dataset file, so they need it locally like the
+benchmark does.
