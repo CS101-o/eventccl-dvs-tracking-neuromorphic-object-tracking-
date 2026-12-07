@@ -1,6 +1,6 @@
 # Event-camera (DVS) object tracking: EventCCL, spiking networks and shape-aware MOT
 
-*Code from my undergraduate dissertation (The University of Manchester, submitted June 2026), moved to this repository and
+*Code from my undergraduate dissertation (The University of Manchester, submitted May 2026), moved to this repository and
 corrected in December 2026. Earlier development happened during the 2025–2026 academic year.*
 
 This repository compares nine single-object trackers on event-camera (DVS) data. Each one adds a
