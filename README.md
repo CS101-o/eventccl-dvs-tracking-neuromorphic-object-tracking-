@@ -15,47 +15,97 @@ are tested under one protocol on 49 sequences of the INI DVS tracking dataset (2
 tracker's box: ground truth, A, A2, B, C, D, E, F, F2, G, and two no-tracking baselines. The
 number in each panel is that tracker's current centre error in pixels.*
 
-## The idea
+## The idea: a loose eye-to-brain pipeline
 
-**Event cameras.** A DVS pixel does not record frames. It fires an *event* (x, y, timestamp,
-polarity) whenever its brightness changes, with microsecond timing. A static scene produces
-almost nothing and a moving edge produces a stream of events, so the sensor already does much of
-the work of separating motion from background. Tracking on events should therefore be cheap,
-fast and low-power, which is the appeal for neuromorphic hardware.
+Animals follow moving things without first recognising them. A frog snaps at a moving fly, and
+our own eyes jump to sudden motion and then keep a moving target on the fovea by predicting where
+it goes next. None of this needs to know *what* the object is. This project asks whether a
+tracker built the same way can work: react to motion, predict it, and only later care about
+shape. It needs no class labels, no appearance model and no training on the object.
 
-**EventCCL: clustering one event at a time.** All trackers here build on event-based
-connected-component labelling (`eventCCL.py`). Each pixel keeps the timestamp and label of its
-last event, a per-pixel *surface map*. A new event looks at its 3×3 neighbourhood: if a
-neighbour fired within the time window, the event joins that neighbour's cluster (the most
-recent one); otherwise it starts a new cluster. That is O(1) work per event and no frames are
-built, so the clusters are always up to date. Each cluster reports its centroid, event count and
-spatial spread.
+Each component borrows one idea from vision, from the eye to the brain. These are engineering
+analogies of a *function*, not models of neural mechanisms.
 
-**The question.** Given these clusters, how much does each added component help? The trackers
-form a ladder, each changing one thing:
+| in biology | in this repository | code |
+|---|---|---|
+| **Retina.** Ganglion cells signal *changes* in brightness, not absolute brightness, so a static scene is mostly silent. | **The event camera (DVS)** works the same way: each pixel fires an event (x, y, time, polarity) only when its brightness changes, with microsecond timing. The input already describes where things move, not what they look like. | data (`data_utils.py`) |
+| **Reacting to motion.** Fast, reflexive orienting towards something that moves. | **EventCCL** groups events into blobs of motion as they arrive, one event at a time and in constant time per event. **Tracker A** jumps to the nearest blob. | `eventCCL.py`, `Trackers.py` |
+| **Attention / salience.** Strong, nearby activity wins. | **Tracker A2** picks the blob with the most events per pixel of distance, so a dense blob beats a slightly closer sparse one. | `Trackers.py` |
+| **Smooth pursuit.** The brain keeps a target on the fovea by *predicting* its velocity, not just reacting to where it slipped. | **Tracker B** extrapolates a smoothed velocity. **Trackers C–E** ask a spiking network for the target's velocity, and E adds a Kalman filter to coast through frames with few events. | `Trackers.py`, `FovealCSNN.py` |
+| **Fovea.** Detail only at the centre of gaze. | The spiking network sees only a **64×64 "fovea"** of events around the tracked position, never the whole sensor. | `FovealCSNN.py`, `make_crops.py` |
+| **Spiking neurons.** Neurons integrate input over time and fire discrete spikes. | The **CSNN** uses leaky integrate-and-fire neurons (snnTorch). Their membrane potentials carry information across 4 time slices of the fovea, so the network sees how the edges move within a frame. | `FovealCSNN.py`, `training.py` |
+| **"Where" before "what."** The visual cortex is often described as a location pathway and a recognition pathway. | **Tracker G** first locates every moving blob and tracks each one, then, once a track is confident, locks in its shape (aspect, solidity, circularity, orientation, silhouette) and uses it to match detections. | `Tracker_G_ShapeAwareMOT.py` |
 
-| tracker | idea |
-|---|---|
-| **A** — EventCCL | follow the cluster nearest the last position |
-| **A2** — foveal bias | follow the cluster with the most events per pixel of distance (attention to large, nearby activity) |
-| **B** — MVP6 | predict the next position from a smoothed velocity, pick the densest cluster near the prediction, and blend |
-| **C** — CSNN | a convolutional spiking neural network looks at a 64×64 "fovea" of events around the target and predicts its velocity; when that disagrees with EventCCL, the network's prediction is used |
-| **D** — CSNN + box | C, with the box sized from the event spread (5th–95th percentile) instead of a fixed 64×64 |
-| **E** — CSNN + Kalman | D, with a constant-velocity Kalman filter to coast through frames with few events |
-| **F** — pooled EventCCL | A on a ÷2 pooled sensor: fewer, larger clusters and less noise |
-| **F2** — pooled CSNN | C on the pooled sensor |
-| **G** — shape-aware MOT | track *every* object: cluster at ÷6 pooling, run one E engine per track, and match detections to tracks with the Hungarian algorithm on position plus shape (aspect, solidity, circularity, angle, silhouette); report the track of interest |
+### How EventCCL works
 
-**The CSNN** (`FovealCSNN.py`, snnTorch) has two spiking convolutional layers and a spiking
-fully connected layer of leaky integrate-and-fire neurons. It reads the fovea's events as 4 time
-bins × 2 polarities and outputs a velocity (vx, vy). It is trained on crops cut around the
-ground-truth box, with sequence-level 5-fold cross-validation, so every benchmark sequence is
-tracked by a model that never saw it.
+Classical connected-component labelling needs the whole image and a merge step (Union-Find)
+that relabels regions after the fact. That does not suit a stream that never ends. EventCCL keeps
+a **surface map**: for every pixel, the time and cluster label of its last event. A new event
+looks at its 3×3 neighbourhood. If a neighbour fired within the last 10 ms, the event joins that
+neighbour's cluster, choosing the most recent one; otherwise it starts a new cluster. Labels are
+**never merged**, so each event costs the same small, fixed amount of work: nine reads and one
+write. Each cluster reports its centroid, event count and spread. The price is that one object
+can occasionally split into several clusters. A compiled (numba) version produces identical
+output and processes 3.6–11.6 million events per second on one laptop core.
+
+### Why nine trackers
+
+The baseline (A) was run first and watched frame by frame. It worked when the target produced
+most of the events (a hand over a plain background) and failed in three recurring ways. Each
+later tracker was designed against one of them:
+
+1. **Camera motion.** When the original video's camera pans, the whole background fires and a
+   background blob is often nearer than the target. → **A2**: prefer dense blobs over sparse
+   background.
+2. **Textured background.** Background blobs are as dense as the target; in Godec/mountain-bike
+   only about 2% of the events fall on the rider. → **F**: pool pixels so a fragmented object forms
+   one blob. **G**: track every candidate instead of committing to the nearest.
+3. **Slow targets.** A slowly moving target barely fires, so the tracker drifts to whatever is
+   active. → Trackers with memory: **B** (velocity), **C–E** (spiking-network velocity), **E**
+   (Kalman coasting).
+
+The trackers form a ladder, each adding or changing one component:
+
+| tracker | built on | adds |
+|---|---|---|
+| **A** — EventCCL | – | move to the nearest cluster |
+| **A2** — density attention | A | choose clusters by count / distance |
+| **B** — MVP6 | A2 | constant-velocity prediction; search around the predicted position; smoothing |
+| **C** — CSNN | A | spiking-network velocity from the fovea, which overrides the nearest cluster when they disagree |
+| **D** — CSNN + box | C | box sized from the event spread instead of a fixed 64×64 |
+| **E** — CSNN + Kalman | D | Kalman filter on frames with ≤ 50 events |
+| **F** — pooled | A | events pooled 2×2 before clustering |
+| **F2** — pooled CSNN | C, F | C on the pooled events |
+| **G** — shape-aware MOT | E, pooling | track every cluster (6×6 pooling, one E per track); Hungarian matching on position, confidence and locked shape; report one track |
 
 **The protocol.** OTB one-pass evaluation: every tracker starts at the first labelled
 ground-truth centre and is fed the events in consecutive 33 ms windows, one per labelled frame.
 Two baselines that ignore the events set the bar: *stay at start* (the box never moves) and
 *frame centre*.
+
+### What it showed
+
+Short version: on this dataset the biology-inspired additions did not help, and the reason is
+the data rather than the code.
+
+- **The dataset is replayed video.** The INI tracking dataset was made by playing standard
+  tracking videos on a monitor and recording the screen with a stationary DVS. Many of those
+  videos were filmed by a camera that *follows* the target, so the target stays near the centre
+  while the whole scene moves behind it. The background produces most of the events: in the
+  median sequence only about 10% of a frame's events fall on the target.
+- **The trackers follow events, not objects.** A motion-driven tracker is drawn to wherever
+  things move. A still target in a moving scene is its worst case, and it is the common case
+  here. A box that never moves beats every tracker on average.
+- **The "pursuit" network had nothing to learn.** In image coordinates the targets move under
+  1 px per frame on average. On held-out sequences the CSNN predicts velocity no better than
+  always predicting zero.
+- **It works where the idea applies.** When an object crosses the frame against a quiet
+  background (PROST/board, PROST/lemming), the trackers follow it and clearly beat standing
+  still.
+
+The natural next steps are a stationary event camera watching real motion, which is what the
+sensor and this design are for; motion compensation to cancel camera movement; and a gate that
+decides when *not* to track.
 
 ## Results
 
@@ -65,14 +115,14 @@ Over 49 sequences, **no tracker is reliably better than plain EventCCL (A)**, an
 | tracker | mean CLE ± SD (px) | P@20 % | P@50 % | AUC | mean IoU % |
 |---|---|---|---|---|---|
 | A — EventCCL | 55.4 ± 18.8 | 17.3 | 53.3 | 11.8 | 10.5 |
-| A2 — foveal bias | 58.9 ± 20.2 | 16.0 | 48.9 | 11.4 | 10.1 |
+| A2 — foveal bias | 58.9 ± 20.1 | 16.0 | 48.9 | 11.4 | 10.1 |
 | B — MVP6 | 55.9 ± 19.8 | 16.6 | 51.4 | 12.0 | 10.7 |
 | C — CSNN | 56.3 ± 19.2 | 16.5 | 51.8 | 12.4 | 11.5 |
 | D — CSNN + box | 56.3 ± 19.2 | 16.5 | 51.8 | 11.3 | 10.0 |
 | E — CSNN + Kalman | 56.3 ± 19.2 | 16.5 | 51.8 | 11.3 | 10.0 |
 | F — pooled EventCCL | 55.5 ± 21.0 | 19.2 | 53.0 | 12.2 | 10.9 |
 | F2 — pooled CSNN | 62.8 ± 25.1 | 16.8 | 47.5 | 10.8 | 9.7 |
-| **G — shape-aware MOT** | **50.3 ± 15.0** | **21.1** | **55.8** | **14.5** | **13.3** |
+| **G — shape-aware MOT** | **50.3 ± 15.0** | **21.1** | **55.8** | **14.4** | **13.3** |
 | *stay at start (no tracking)* | *32.3* | | | | |
 | *frame centre (no tracking)* | *29.4* | | | | |
 
@@ -102,7 +152,7 @@ sequence is given for A, G and stay-at-start. The full-length MP4s are made by
 
 ![Godec/mountain-bike](visuals/videos/overlay_Godec_mountain-bike_first10s.gif)
 
-G's best case. The whole frame is full of events and the target is small: the single-target trackers jump to background texture while G stays on the target. A 90.0, **G 31.3**, stay-at-start 27.4 px.
+G's best case. A small rider against a textured, moving hillside: only about 2% of the events fall on the rider. The single-target trackers drift across the hillside while G stays close to the rider. A 90.0, **G 31.3**, stay-at-start 27.4 px.
 
 ### Cehovin/hand
 
@@ -114,19 +164,19 @@ The hand dominates the events, so the trackers follow it and beat standing still
 
 ![Kwon_VTD/skating2](visuals/videos/overlay_Kwon_VTD_skating2_first10s.gif)
 
-Sparse events; the skater stays close to the start position, so any drift costs more than not moving. A 46.6, G 54.0, stay-at-start 11.8 px.
+The camera follows the skater, so the skater stays near the centre while the rink and audience move behind and produce the events. Any drift costs more than not moving. A 46.6, G 54.0, stay-at-start 11.8 px.
 
 ### Godec/cliff-dive1
 
 ![Godec/cliff-dive1](visuals/videos/overlay_Godec_cliff-dive1_first10s.gif)
 
-A short sequence (76 frames, so the preview is under 3 s). The trackers jump to a busier cluster in the corner. A 76.6, G 66.8, stay-at-start 14.1 px.
+A short sequence (76 frames, so the preview is under 3 s). The camera follows the dive, so the diver barely moves in the image while the water and cliffs move behind; every tracker fails the same way. A 76.6, G 66.8, stay-at-start 14.1 px.
 
 ### BoBot/Vid_I_person_crossing
 
 ![BoBot/Vid_I_person_crossing](visuals/videos/overlay_BoBot_Vid_I_person_crossing_first10s.gif)
 
-Two people: the trackers latch onto the larger figure in front instead of the labelled one. A 51.4, G 54.0, stay-at-start 15.2 px.
+A person in a cluttered scene: most trackers are pulled to other activity, here the larger figure in front. A 51.4, G 54.0, stay-at-start 15.2 px.
 
 ### Other/woman
 
@@ -138,7 +188,7 @@ A narrow target against a dense, textured background; most trackers end up on th
 
 ![Other/dudek-face](visuals/videos/overlay_Other_dudek-face_first10s.gif)
 
-A face in front of a cluttered background. The trackers lose and regain the face again and again over the whole sequence, with errors swinging between about 20 and 150 px. A 78.4, G 68.9, stay-at-start 47.2 px.
+A slowly moving face in a room with strong edges. A slow target fires few events, so the trackers keep moving to the room's structures and back, with errors swinging between about 20 and 150 px. A 78.4, G 68.9, stay-at-start 47.2 px.
 
 ## Figures
 
