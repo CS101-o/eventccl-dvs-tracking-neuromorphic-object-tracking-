@@ -56,8 +56,8 @@ Means over the 49 per-sequence results. Full table: `summary/overall.csv` / `ove
 - **Pooled over all 29,182 frames** (`summary/pooled_precision.png`): P@20 A 16.7 %, G 20.3 %;
   P@50 A 53.7 %, G 57.3 %; median frame CLE A 46.2 px, G 43.8 px.
 - The dissertation reported A 62.7 px and G 61.0 px. Those numbers are not comparable: they used
-  mirrored labels, hand-labelled clips, two mispaired sequences and the scoring bugs listed in the
-  README.
+  mirrored labels, hand-labelled clips, two mispaired sequences and scoring
+  errors that are corrected here.
 
 Figures: `summary/ecdf_cle.png`, `summary/box_cle.png`, `summary/box_p50.png`,
 `summary/pooled_precision.png`, and a precision/success plot per sequence
