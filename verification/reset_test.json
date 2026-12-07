@@ -1,0 +1,87 @@
+{
+  "sequence": "Kwon_VTD/skating2",
+  "events": 600000,
+  "passed": true,
+  "runs": [
+    {
+      "tie_break": "recent",
+      "pool": 1,
+      "events": 600000,
+      "batches": 133,
+      "clusters_compared": 11032,
+      "batches_identical": true,
+      "surface_identical": true,
+      "dropped": [
+        0,
+        0
+      ],
+      "resets": [
+        126,
+        126
+      ],
+      "identical": true,
+      "first_mismatch": null,
+      "label_reset": 500
+    },
+    {
+      "tie_break": "first",
+      "pool": 1,
+      "events": 600000,
+      "batches": 133,
+      "clusters_compared": 11503,
+      "batches_identical": true,
+      "surface_identical": true,
+      "dropped": [
+        0,
+        0
+      ],
+      "resets": [
+        126,
+        126
+      ],
+      "identical": true,
+      "first_mismatch": null,
+      "label_reset": 500
+    },
+    {
+      "tie_break": "recent",
+      "pool": 6,
+      "events": 600000,
+      "batches": 133,
+      "clusters_compared": 1977,
+      "batches_identical": true,
+      "surface_identical": true,
+      "dropped": [
+        0,
+        0
+      ],
+      "resets": [
+        10,
+        10
+      ],
+      "identical": true,
+      "first_mismatch": null,
+      "label_reset": 500
+    },
+    {
+      "tie_break": "first",
+      "pool": 6,
+      "events": 600000,
+      "batches": 133,
+      "clusters_compared": 2543,
+      "batches_identical": true,
+      "surface_identical": true,
+      "dropped": [
+        0,
+        0
+      ],
+      "resets": [
+        10,
+        10
+      ],
+      "identical": true,
+      "first_mismatch": null,
+      "label_reset": 500
+    }
+  ]
+}

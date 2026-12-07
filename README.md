@@ -167,11 +167,15 @@ More in [`visuals/`](visuals/) (see its [README](visuals/README.md)) and
 | `aggregate_results.py` | tables, paired tests and figures |
 | `make_visuals.py`, `viz_style.py` | overlay videos, stills, error-over-time and overview figures |
 | `extract_subset.py` | optional: shrink the 1.6 GB HDF5 to the labelled spans |
+| `verify_orientation.py`, `check_orientation.py` | test which transform puts the events in the frame of the dataset's boxes → `orientation/` |
+| `verify_alignment.py` | build the labels in `CSVs_fixed/` and check them against hand-placed corrections |
+| `verify_kernel.py` | compiled EventCCL kernel vs the Python loop: exact equality and speed → `verification/` |
 | `test_frame_slices.py` | frame-slicing edge cases (asserts) |
 | `CSVs_fixed/` | ground-truth labels used by the benchmark |
 | `Benchmark_Results_v2/` | per-sequence metrics (`*_meta.json`), precision/success plots, and `summary/` |
 | `models/` | CSNN fold split and held-out velocity evaluation (weights not included) |
 | `visuals/` | figures and GIF previews |
+| `orientation/`, `verification/` | test results (see [Tests and verification](#tests-and-verification)) |
 
 ## Running it
 
@@ -186,6 +190,8 @@ pip install -r requirements.txt
 python extract_subset.py --split subset_dir
 export DVS_HDF5=subset_dir
 
+python verify_orientation.py           # which transform matches the boxes -> orientation/
+python verify_alignment.py             # labels for every frame -> CSVs_fixed/ (already included)
 python test_frame_slices.py            # frame-slicing checks
 python make_crops.py                   # CSNN crops in the tracker frame -> snnData_fixed/
 python training.py --all               # 5-fold, sequence-level CSNN training -> models/
@@ -202,6 +208,34 @@ are not part of this repository, so that last stage stops with a message.
 **Labels.** `CSVs_fixed/` holds the ground truth for every frame of the 49 sequences: the
 dataset's own HDF5 boxes. They line up with the raw events flipped vertically
 (y' = 179 − y), so the events are flipped (`config.EVENTS_TRANSFORM = "flip_y"`) before tracking.
+The labels are included, so the benchmark runs without re-running `verify_alignment.py`.
 
 **Runtime.** On an Apple M2 (one process, one torch thread) the full benchmark takes about
 20 minutes and CSNN training about an hour on the CPU.
+
+## Tests and verification
+
+Every test compares exact values unless it says otherwise. Results are saved as JSON next to the
+scripts, so they can be checked without re-running anything.
+
+| test | what it checks | result |
+|---|---|---|
+| `verify_orientation.py` | Which transform of the events (none, vertical flip, horizontal flip, 180° rotation) puts event activity inside the dataset's boxes. Two scores that labels near the frame centre cannot fool, on 8,997 frames of 49 sequences, with paired Wilcoxon tests. | Vertical flip wins pooled over all frames (p ≤ 1.5 × 10⁻⁸ against each rival). Significantly best in 26 sequences; 21 inconclusive (events fill the frame); 2 lean slightly elsewhere and were checked by eye (`orientation/*.png`). |
+| `verify_alignment.py` | Builds the labels and compares the boxes with 830 hand-placed corrections in 21 sequences. | Median distance 11.6 px over the 21 sequences; 14 are within 15 px. The five furthest (48–128 px) are corrections that follow a different object. |
+| `test_frame_slices.py` | Events are fed in windows that tile the stream: the first window is exactly one frame long, there are no holes or overlaps, and no tracker call spans more than 2 frames, including across gaps between labelled clips. | All assertions pass on synthetic and real data. |
+| `verify_kernel.py clusters` | The numba EventCCL kernel against the plain Python loop, batch by batch on all 49 full sequences, for 2 tie-break rules × 2 sensor sizes: every cluster's order, ID, centroid, count and spread, then the final surface map. | **Passed**: 121,624 batches and 6,653,658 clusters compared, zero differences. |
+| `verify_kernel.py trackers` | All 9 trackers run twice, kernel on and off, in separate processes. | Every per-frame output bit-identical on 3 sequences. |
+| `verify_kernel.py reset` | The label-reset path, forced to run often (limit lowered from 100,000 to 500). | Identical after 126 resets at full resolution and 10 when pooled. |
+| `verify_kernel.py throughput` | Speed of EventCCL alone, median of 3 runs. | Kernel 29–106× faster than the Python loop (3.6–11.6 M events/s). |
+
+```bash
+python verify_orientation.py
+python verify_alignment.py
+python test_frame_slices.py
+python verify_kernel.py reset
+python verify_kernel.py trackers --model models/foveal_csnn_fold0.pth --seqs Godec/cliff-dive1 Kwon/trans Cehovin/torus
+python verify_kernel.py clusters --jobs 4
+python verify_kernel.py throughput --seqs Kwon_VTD/skating2 Cehovin/hand Godec/volleyball
+```
+
+All of these read the dataset file, so they need it locally like the benchmark does.

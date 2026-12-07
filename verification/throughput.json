@@ -1,0 +1,209 @@
+{
+  "tie_break": "recent",
+  "batch": "33 ms frames",
+  "runs": 3,
+  "warm_up": "one full pass before timing (kernel); first batch (python)",
+  "python": "3.9.6",
+  "numpy": "1.26.3",
+  "numba": "0.60.0",
+  "results": [
+    {
+      "sequence": "Kwon_VTD/skating2",
+      "events": 3306942,
+      "pool": 1,
+      "surface": [
+        240,
+        180
+      ],
+      "python_runs_s": [
+        29.114,
+        28.719,
+        28.604
+      ],
+      "python_events_per_s_median": 115148,
+      "kernel_runs_s": [
+        0.554,
+        0.539,
+        0.538
+      ],
+      "kernel_events_per_s_median": 6131511,
+      "speedup": 53.2
+    },
+    {
+      "sequence": "Kwon_VTD/skating2",
+      "events": 3306942,
+      "pool": 2,
+      "surface": [
+        120,
+        90
+      ],
+      "python_runs_s": [
+        30.074,
+        30.386,
+        30.406
+      ],
+      "python_events_per_s_median": 108830,
+      "kernel_runs_s": [
+        0.444,
+        0.434,
+        0.434
+      ],
+      "kernel_events_per_s_median": 7615433,
+      "speedup": 70.0
+    },
+    {
+      "sequence": "Kwon_VTD/skating2",
+      "events": 3306942,
+      "pool": 6,
+      "surface": [
+        40,
+        30
+      ],
+      "python_runs_s": [
+        30.658,
+        30.794,
+        30.594
+      ],
+      "python_events_per_s_median": 107866,
+      "kernel_runs_s": [
+        0.318,
+        0.314,
+        0.313
+      ],
+      "kernel_events_per_s_median": 10533540,
+      "speedup": 97.7
+    },
+    {
+      "sequence": "Cehovin/hand",
+      "events": 721640,
+      "pool": 1,
+      "surface": [
+        240,
+        180
+      ],
+      "python_runs_s": [
+        6.348,
+        6.331,
+        6.357
+      ],
+      "python_events_per_s_median": 113674,
+      "kernel_runs_s": [
+        0.111,
+        0.112,
+        0.112
+      ],
+      "kernel_events_per_s_median": 6450204,
+      "speedup": 56.7
+    },
+    {
+      "sequence": "Cehovin/hand",
+      "events": 721640,
+      "pool": 2,
+      "surface": [
+        120,
+        90
+      ],
+      "python_runs_s": [
+        6.605,
+        6.579,
+        6.608
+      ],
+      "python_events_per_s_median": 109261,
+      "kernel_runs_s": [
+        0.086,
+        0.085,
+        0.087
+      ],
+      "kernel_events_per_s_median": 8409648,
+      "speedup": 77.0
+    },
+    {
+      "sequence": "Cehovin/hand",
+      "events": 721640,
+      "pool": 6,
+      "surface": [
+        40,
+        30
+      ],
+      "python_runs_s": [
+        6.623,
+        6.611,
+        6.605
+      ],
+      "python_events_per_s_median": 109155,
+      "kernel_runs_s": [
+        0.062,
+        0.062,
+        0.062
+      ],
+      "kernel_events_per_s_median": 11601354,
+      "speedup": 106.3
+    },
+    {
+      "sequence": "Godec/volleyball",
+      "events": 285469,
+      "pool": 1,
+      "surface": [
+        240,
+        180
+      ],
+      "python_runs_s": [
+        2.314,
+        2.311,
+        2.316
+      ],
+      "python_events_per_s_median": 123393,
+      "kernel_runs_s": [
+        0.079,
+        0.079,
+        0.079
+      ],
+      "kernel_events_per_s_median": 3597119,
+      "speedup": 29.2
+    },
+    {
+      "sequence": "Godec/volleyball",
+      "events": 285469,
+      "pool": 2,
+      "surface": [
+        120,
+        90
+      ],
+      "python_runs_s": [
+        2.452,
+        2.465,
+        2.459
+      ],
+      "python_events_per_s_median": 116081,
+      "kernel_runs_s": [
+        0.054,
+        0.054,
+        0.054
+      ],
+      "kernel_events_per_s_median": 5267636,
+      "speedup": 45.4
+    },
+    {
+      "sequence": "Godec/volleyball",
+      "events": 285469,
+      "pool": 6,
+      "surface": [
+        40,
+        30
+      ],
+      "python_runs_s": [
+        2.594,
+        2.586,
+        2.592
+      ],
+      "python_events_per_s_median": 110125,
+      "kernel_runs_s": [
+        0.041,
+        0.041,
+        0.041
+      ],
+      "kernel_events_per_s_median": 6992911,
+      "speedup": 63.5
+    }
+  ]
+}

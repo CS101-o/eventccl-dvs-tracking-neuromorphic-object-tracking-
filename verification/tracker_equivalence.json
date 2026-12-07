@@ -1,0 +1,159 @@
+{
+  "model": "verification/model_fold0_frozen.pth",
+  "passed": true,
+  "sequences": {
+    "Godec/cliff-dive1": {
+      "identical": true,
+      "G_tracks_created": 61,
+      "G_tracks_deleted": 45,
+      "trackers": {
+        "g_created": {
+          "identical": true,
+          "frames": null
+        },
+        "g_alive": {
+          "identical": true,
+          "frames": null
+        },
+        "A_CCL": {
+          "identical": true,
+          "frames": 76
+        },
+        "A2_Attn": {
+          "identical": true,
+          "frames": 76
+        },
+        "B_MVP6": {
+          "identical": true,
+          "frames": 76
+        },
+        "C_SNN_Fixed": {
+          "identical": true,
+          "frames": 76
+        },
+        "D_SNN_Scale": {
+          "identical": true,
+          "frames": 76
+        },
+        "E_SNN_Kalman": {
+          "identical": true,
+          "frames": 76
+        },
+        "F_Pure_Pool": {
+          "identical": true,
+          "frames": 76
+        },
+        "F2_SNN_Pool": {
+          "identical": true,
+          "frames": 76
+        },
+        "G_ShapeAware": {
+          "identical": true,
+          "frames": 76
+        }
+      }
+    },
+    "Kwon/trans": {
+      "identical": true,
+      "G_tracks_created": 35,
+      "G_tracks_deleted": 26,
+      "trackers": {
+        "g_created": {
+          "identical": true,
+          "frames": null
+        },
+        "g_alive": {
+          "identical": true,
+          "frames": null
+        },
+        "A_CCL": {
+          "identical": true,
+          "frames": 124
+        },
+        "A2_Attn": {
+          "identical": true,
+          "frames": 124
+        },
+        "B_MVP6": {
+          "identical": true,
+          "frames": 124
+        },
+        "C_SNN_Fixed": {
+          "identical": true,
+          "frames": 124
+        },
+        "D_SNN_Scale": {
+          "identical": true,
+          "frames": 124
+        },
+        "E_SNN_Kalman": {
+          "identical": true,
+          "frames": 124
+        },
+        "F_Pure_Pool": {
+          "identical": true,
+          "frames": 124
+        },
+        "F2_SNN_Pool": {
+          "identical": true,
+          "frames": 124
+        },
+        "G_ShapeAware": {
+          "identical": true,
+          "frames": 124
+        }
+      }
+    },
+    "Cehovin/torus": {
+      "identical": true,
+      "G_tracks_created": 53,
+      "G_tracks_deleted": 50,
+      "trackers": {
+        "g_created": {
+          "identical": true,
+          "frames": null
+        },
+        "g_alive": {
+          "identical": true,
+          "frames": null
+        },
+        "A_CCL": {
+          "identical": true,
+          "frames": 264
+        },
+        "A2_Attn": {
+          "identical": true,
+          "frames": 264
+        },
+        "B_MVP6": {
+          "identical": true,
+          "frames": 264
+        },
+        "C_SNN_Fixed": {
+          "identical": true,
+          "frames": 264
+        },
+        "D_SNN_Scale": {
+          "identical": true,
+          "frames": 264
+        },
+        "E_SNN_Kalman": {
+          "identical": true,
+          "frames": 264
+        },
+        "F_Pure_Pool": {
+          "identical": true,
+          "frames": 264
+        },
+        "F2_SNN_Pool": {
+          "identical": true,
+          "frames": 264
+        },
+        "G_ShapeAware": {
+          "identical": true,
+          "frames": 264
+        }
+      }
+    }
+  }
+}
