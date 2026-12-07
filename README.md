@@ -98,16 +98,47 @@ First 10 s of each showcase sequence (10 fps, half size). Mean centre error over
 sequence is given for A, G and stay-at-start. The full-length MP4s are made by
 `make_visuals.py --stage videos`.
 
-| | |
-|---|---|
-| ![Godec/mountain-bike](visuals/videos/overlay_Godec_mountain-bike_first10s.gif) | ![Cehovin/hand](visuals/videos/overlay_Cehovin_hand_first10s.gif) |
-| **Godec/mountain-bike**: G's best case. A 90.0, **G 31.3**, stay 27.4 px | **Cehovin/hand**: object dominates the events. A 31.9, G 37.0, stay 62.4 px |
-| ![Kwon_VTD/skating2](visuals/videos/overlay_Kwon_VTD_skating2_first10s.gif) | ![Godec/cliff-dive1](visuals/videos/overlay_Godec_cliff-dive1_first10s.gif) |
-| **Kwon_VTD/skating2**: A 46.6, G 54.0, stay 11.8 px | **Godec/cliff-dive1**: A 76.6, G 66.8, stay 14.1 px |
-| ![BoBot/Vid_I_person_crossing](visuals/videos/overlay_BoBot_Vid_I_person_crossing_first10s.gif) | ![Other/woman](visuals/videos/overlay_Other_woman_first10s.gif) |
-| **BoBot/Vid_I_person_crossing**: A 51.4, G 54.0, stay 15.2 px | **Other/woman**: A 55.4, G 48.7, stay 24.4 px |
-| ![Other/dudek-face](visuals/videos/overlay_Other_dudek-face_first10s.gif) | |
-| **Other/dudek-face**: A 78.4, G 68.9, stay 47.2 px | |
+### Godec/mountain-bike
+
+![Godec/mountain-bike](visuals/videos/overlay_Godec_mountain-bike_first10s.gif)
+
+G's best case. The whole frame is full of events and the target is small: the single-target trackers jump to background texture while G stays on the target. A 90.0, **G 31.3**, stay-at-start 27.4 px.
+
+### Cehovin/hand
+
+![Cehovin/hand](visuals/videos/overlay_Cehovin_hand_first10s.gif)
+
+The hand dominates the events, so the trackers follow it and beat standing still. A 31.9, G 37.0, stay-at-start 62.4 px.
+
+### Kwon_VTD/skating2
+
+![Kwon_VTD/skating2](visuals/videos/overlay_Kwon_VTD_skating2_first10s.gif)
+
+Sparse events; the skater stays close to the start position, so any drift costs more than not moving. A 46.6, G 54.0, stay-at-start 11.8 px.
+
+### Godec/cliff-dive1
+
+![Godec/cliff-dive1](visuals/videos/overlay_Godec_cliff-dive1_first10s.gif)
+
+A short sequence (76 frames, so the preview is under 3 s). The trackers jump to a busier cluster in the corner. A 76.6, G 66.8, stay-at-start 14.1 px.
+
+### BoBot/Vid_I_person_crossing
+
+![BoBot/Vid_I_person_crossing](visuals/videos/overlay_BoBot_Vid_I_person_crossing_first10s.gif)
+
+Two people: the trackers latch onto the larger figure in front instead of the labelled one. A 51.4, G 54.0, stay-at-start 15.2 px.
+
+### Other/woman
+
+![Other/woman](visuals/videos/overlay_Other_woman_first10s.gif)
+
+A narrow target against a dense, textured background; most trackers end up on the background. A 55.4, G 48.7, stay-at-start 24.4 px.
+
+### Other/dudek-face
+
+![Other/dudek-face](visuals/videos/overlay_Other_dudek-face_first10s.gif)
+
+A face in front of a cluttered background. The trackers lose and regain the face again and again over the whole sequence, with errors swinging between about 20 and 150 px. A 78.4, G 68.9, stay-at-start 47.2 px.
 
 ## Figures
 
