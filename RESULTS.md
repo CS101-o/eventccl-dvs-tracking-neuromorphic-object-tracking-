@@ -86,7 +86,10 @@ and F2 only.
 
 ## CSNN velocity accuracy
 
-29,182 crops cut in the flipped event frame from the box labels. Each fold's model is scored on its
+29,182 crops cut in the flipped event frame from the box labels, one per scored frame. The target
+for a crop is the backward velocity label[i] − label[i−1], so it needs a labelled previous frame.
+75 crops have none: the first labelled frame of each of the 49 sequences, and 26 frames that come
+right after a frame with no box. That leaves n = 29,107. Each fold's model is scored on its
 own held-out test fold (`models/velocity_eval.json`, scatter plot `models/velocity_eval.png`).
 
 | | n | MAE x (px/frame) | predict-0 MAE x | MAE y | predict-0 MAE y | R² x | R² y | slope x | slope y | direction acc. (abs(v) ≥ 2 px) | preds near 0 |
@@ -127,7 +130,10 @@ Machine: MacBook Pro 13-inch (2022), Apple M2, 16 GB RAM. Python 3.9.6, numpy 1.
 ## Limitations
 
 - One benchmark run; timings were not repeated, and macOS chooses performance or efficiency cores.
-- The ground-truth boxes are the dataset's own; they were not re-checked against the scenes by hand.
+- The ground truth is the dataset's own boxes, used as published and not corrected by hand. They
+  were compared with 830 hand-placed corrections from an earlier labelling pass (21 sequences): the
+  median distance over the 21 sequences is 11.6 px, and in five sequences the corrections follow a
+  different object, 48–128 px away (`verify_alignment.py`, `CSVs_fixed/alignment_report.json`).
 - The orientation test is inconclusive on 21 sequences where events fill most of the frame; flip_y
   is used for all of them. Two sequences (Babenko/girl, Kwon_VTD/singer2) lean slightly towards a
   horizontal flip on the score; inspected visually, the box sits on the object only under flip_y.

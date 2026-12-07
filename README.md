@@ -58,7 +58,8 @@ later tracker was designed against one of them:
    background blob is often nearer than the target. → **A2**: prefer dense blobs over sparse
    background.
 2. **Textured background.** Background blobs are as dense as the target; in Godec/mountain-bike
-   only about 2% of the events fall on the rider. → **F**: pool pixels so a fragmented object forms
+   only about 2% of a frame's events fall inside the rider's box (`target_frac` = 0.019 in
+   [`analysis/scene_table.csv`](analysis/scene_table.csv)). → **F**: pool pixels so a fragmented object forms
    one blob. **G**: track every candidate instead of committing to the nearest.
 3. **Slow targets.** A slowly moving target barely fires, so the tracker drifts to whatever is
    active. → Trackers with memory: **B** (velocity), **C–E** (spiking-network velocity), **E**
@@ -86,13 +87,15 @@ Two baselines that ignore the events set the bar: *stay at start* (the box never
 ### What it showed
 
 Short version: on this dataset the biology-inspired additions did not help, and the reason is
-the data rather than the code.
+mainly the data.
 
 - **The dataset is replayed video.** The INI tracking dataset was made by playing standard
   tracking videos on a monitor and recording the screen with a stationary DVS. Many of those
   videos were filmed by a camera that *follows* the target, so the target stays near the centre
   while the whole scene moves behind it. The background produces most of the events: in the
-  median sequence only about 10% of a frame's events fall on the target.
+  median sequence only about 10% of a frame's events fall inside the ground-truth box, and in 47 of
+  the 49 sequences less than half do (`target_frac` in
+  [`analysis/scene_table.csv`](analysis/scene_table.csv), from `scene_analysis.py`).
 - **The trackers follow events, not objects.** A motion-driven tracker is drawn to wherever
   things move. A still target in a moving scene is its worst case, and it is the common case
   here. A box that never moves beats every tracker on average.
@@ -152,7 +155,7 @@ sequence is given for A, G and stay-at-start. The full-length MP4s are made by
 
 ![Godec/mountain-bike](visuals/videos/overlay_Godec_mountain-bike_first10s.gif)
 
-G's best case. A small rider against a textured, moving hillside: only about 2% of the events fall on the rider. The single-target trackers drift across the hillside while G stays close to the rider. A 90.0, **G 31.3**, stay-at-start 27.4 px.
+G's best case. A small rider against a textured, moving hillside: only about 2% of a frame's events fall inside the rider's box. The single-target trackers drift across the hillside while G stays close to the rider. A 90.0, **G 31.3**, stay-at-start 27.4 px.
 
 ### Cehovin/hand
 
@@ -215,6 +218,7 @@ More in [`visuals/`](visuals/) (see its [README](visuals/README.md)) and
 | `make_crops.py`, `training.py`, `eval_velocity.py` | CSNN crops, 5-fold training, held-out velocity evaluation |
 | `Automated_Evaluator.py` | runs all trackers on all sequences |
 | `aggregate_results.py` | tables, paired tests and figures |
+| `scene_analysis.py` | scene attributes per sequence (target motion, share of events on the target, event rate) → `analysis/scene_table.csv` |
 | `make_visuals.py`, `viz_style.py` | overlay videos, stills, error-over-time and overview figures |
 | `extract_subset.py` | optional: shrink the 1.6 GB HDF5 to the labelled spans |
 | `verify_orientation.py`, `check_orientation.py` | test which transform puts the events in the frame of the dataset's boxes → `orientation/` |
